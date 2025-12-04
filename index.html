@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Event Scanner">
+    <title>Event Scanner</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Event Check-In</h1>
+            <button id="settings-btn" class="icon-btn" aria-label="Settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+            </button>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-target="scan-view">Scanner</button>
+            <button class="tab" data-target="spot-view">Spot Reg</button>
+        </nav>
+
+        <main>
+            <!-- SCAN VIEW -->
+            <section id="scan-view" class="view active">
+                <!-- Mode Switcher -->
+                <div class="mode-switcher">
+                    <button class="mode-btn active" data-mode="scan_entry">Entry Gate</button>
+                    <button class="mode-btn" data-mode="scan_food">Food Counter</button>
+                </div>
+
+                <div class="scanner-wrapper">
+                    <div id="reader"></div>
+                    <div class="scan-overlay">
+                        <div class="scan-frame"></div>
+                    </div>
+                </div>
+
+                <div id="result-card" class="result-card hidden">
+                    <div class="status-icon"></div>
+                    <h2 id="status-title">Verified</h2>
+                    <p id="participant-name" class="highlight-text">John Doe</p>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="label">Payment</span>
+                            <span id="detail-payment" class="value">Paid</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Member</span>
+                            <span id="detail-member" class="value">Yes</span>
+                        </div>
+                    </div>
+                    <p id="status-message">Welcome!</p>
+                    <button id="scan-again-btn" class="primary-btn">Scan Next</button>
+                </div>
+            </section>
+
+            <!-- SPOT REGISTRATION VIEW -->
+            <section id="spot-view" class="view">
+                <form id="spot-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required placeholder="Enter name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" required placeholder="Enter phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email (Optional)</label>
+                        <input type="email" id="email" placeholder="Enter email">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="payment">Payment</label>
+                            <select id="payment" required>
+                                <option value="Paid">Paid</option>
+                                <option value="Cash">Cash</option>
+                                <option value="UPI">UPI</option>
+                                <option value="Not Paid">Not Paid</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="isMember">Member?</label>
+                            <select id="isMember" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group hidden" id="member-id-group">
+                        <label for="memberId">Membership ID</label>
+                        <input type="text" id="memberId" placeholder="Enter ID">
+                    </div>
+
+                    <button type="submit" class="primary-btn">Register & Print</button>
+                </form>
+
+                <!-- QR Code Result -->
+                <div id="qr-result" class="qr-result hidden">
+                    <div class="qr-success-card">
+                        <h3>✓ Registration Successful!</h3>
+                        <p class="qr-id-display">ID: <strong id="generated-id"></strong></p>
+                        <div id="qr-code-display" class="qr-code-container"></div>
+                        <div class="qr-actions">
+                            <button id="download-qr-btn" class="primary-btn">Download QR Code</button>
+                            <button id="new-registration-btn" class="secondary-btn">New Registration</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- SETTINGS MODAL -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <p>Enter your Google Apps Script Web App URL:</p>
+                <input type="text" id="api-url-input" placeholder="https://script.google.com/macros/s/...">
+                <div class="modal-actions">
+                    <button id="close-settings" class="secondary-btn">Cancel</button>
+                    <button id="save-settings" class="primary-btn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
